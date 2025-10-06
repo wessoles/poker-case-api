@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poker App</title>
+</head>
+<body>
+<h1>Poker Hand Generator</h1>
+<button id="generateButton">Generate a hand</button>
+<pre id="hand"></pre>
+<pre id="analysis"></pre>
+
+<script>
+    document.getElementById("generateButton").addEventListener("click", async function() {
+        const response = await fetch('http://localhost:8080/api/poker/create_hand');
+        const data = await response.json();
+        const hand = data.hand.map(card => card.value + card.suit).join("   ");
+        document.getElementById("hand").textContent = "Hand : " + hand;
+        document.getElementById("analysis").textContent = "Analysis : " + data.analysis;
+    });
+</script>
+</body>
+</html>
